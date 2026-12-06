@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Bodas · CRM</title>
+<style>
+:root{--ink:#1f2a37;--mut:#5d6b7a;--bg:#f4f6f4;--card:#fff;--line:#dde3de;--sage:#e4ece6;--rose:#b8566b;--rose-d:#8f3c50;--ok:#2f7d57;--warn:#b7791f;--bad:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+header h1{font-size:22px}header small{color:#b9c4cf;display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:400}
+nav{display:flex;gap:6px}
+nav button{background:none;border:0;color:#c9d2db;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--ink);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi b{display:block;font:600 34px Georgia,serif}.kpi span{color:var(--mut);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:22px}
+.panel h2{font-size:19px;margin-bottom:12px}
+.pipe{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.pipe div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover{background:var(--sage)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #c5ceca;border-radius:6px;background:#fff;color:var(--ink)}
+input[type=search]{flex:1;min-width:200px}
+.btn{background:var(--rose);color:#fff;border:0;padding:9px 16px;border-radius:6px;font:inherit;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--rose-d)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #c5ceca;font-weight:400}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}.task .w{flex:1}.task small{color:var(--mut);display:block}
+.late{color:var(--bad)!important;font-weight:600}
+.scroll{overflow-x:auto}
+dialog{border:0;border-radius:12px;padding:0;width:min(680px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(31,42,55,.55)}
+.dh{padding:18px 22px;background:var(--sage);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dh h2{font-size:22px}.db{padding:18px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-bottom:16px;font-size:14px}
+.grid2 span{color:var(--mut)}
+.log{border-left:2px solid var(--line);margin:8px 0 14px 6px;padding-left:14px}
+.log div{margin-bottom:10px;font-size:14px}.log small{color:var(--mut)}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);line-height:1}
+.empty{color:var(--mut);padding:14px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.hm{display:none}}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}.col{background:var(--sage);border-radius:10px;padding:10px;min-height:200px}.col h3{font-size:15px;border-bottom:3px solid;padding-bottom:6px;margin-bottom:8px}.col h3 small{display:block;font:12px system-ui;color:var(--mut)}.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;cursor:grab;font-size:14px}.card small{color:var(--mut)}.rem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rem small{color:var(--mut);display:block}a.btn{text-decoration:none;display:inline-block;font-size:13px;white-space:nowrap}
+nav{flex-wrap:wrap}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:640px}.wd{font-size:12px;color:var(--mut);text-align:center}.day{min-height:84px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:12px}.day.off{background:none;border:0}.day.today{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}.ev{display:block;color:#fff;border-radius:3px;padding:0 4px;margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media print{header,footer,.bar,.noprint{display:none!important}body{background:#fff}.panel,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lumen Bodas <small>CRM · fotografía de bodas, Madrid</small></h1>
+  <nav aria-label="Secciones">
+    <button data-v="panel" class="on">Panel</button>
+    <button data-v="clientes">Clientes</button>
+    <button data-v="pipeline">Pipeline</button>
+    <button data-v="facturacion">Facturación</button>
+    <button data-v="recordatorios">Recordatorios</button>
+    <button data-v="actividades">Actividades</button>
+    <button data-v="informes">Informes</button>
+  </nav>
+</header>
+<main id="main"></main>
+<footer>Datos ficticios para fines académicos · <a href="#" id="reset" style="color:inherit">Restablecer datos de ejemplo</a></footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+const ESTADOS=['Lead','Presupuesto','Reservado','Entregado','Perdido'];
+const COL={Lead:'#6b7f95',Presupuesto:'#b7791f',Reservado:'#b8566b',Entregado:'#2f7d57',Perdido:'#8a8f96'};
+const PAQ={Esencial:1400,Completo:2400,Premium:3600};
+const KEY='lumen-crm-v1';
+const hoy=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const fdate=f=>new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+/* ---------- Datos de ejemplo (20 clientes ficticios) ---------- */
+const SEED=[
+['Laura y Diego','Reservado','Instagram','Completo',95],['Marta y Javier','Reservado','Recomendación','Premium',140],
+['Carmen y Pablo','Presupuesto','Web','Completo',210],['Lucía y Andrés','Lead','Web','Esencial',300],
+['Elena y Sergio','Entregado','Instagram','Completo',-25],['Paula y Álvaro','Entregado','Recomendación','Premium',-40],
+['Sara y Hugo','Perdido','Web','Premium',180],['Irene y Rubén','Presupuesto','Instagram','Esencial',250],
+['Nuria y Carlos','Reservado','Web','Esencial',120],['Alba y Marcos','Lead','Instagram','Completo',330],
+['Cristina y Iván','Entregado','Recomendación','Completo',-90],['Beatriz y Raúl','Perdido','Instagram','Completo',200],
+['Silvia y Adrián','Presupuesto','Recomendación','Premium',190],['Natalia y Óscar','Reservado','Instagram','Completo',75],
+['Julia y Mario','Lead','Recomendación','Esencial',280],['Rocío y Fernando','Entregado','Web','Esencial',-130],
+['Patricia y Gonzalo','Perdido','Web','Esencial',160],['Andrea y Víctor','Reservado','Recomendación','Premium',260],
+['Claudia y Tomás','Presupuesto','Web','Completo',230],['Sofía y Daniel','Lead','Instagram','Premium',350]
+];
+function seed(){
+  const clientes=[],tareas=[];let tid=1;
+  SEED.forEach(([nombre,estado,origen,paquete,ev],i)=>{
+    const id=i+1,imp=PAQ[paquete],slug=nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(' y ','.');
+    const log=[];
+    const L=(tipo,d,texto,importe)=>log.push({tipo,fecha:hoy(d),texto,importe:importe||0});
+    L('Email',-40-i,'Consulta recibida desde '+origen+'.');
+    if(estado!=='Lead'){L('Reunión',-30-i,'Videollamada para conocer el estilo y la localización de la boda.');L('Email',-22-i,'Enviado presupuesto del pack '+paquete+' ('+eur(imp)+').')}
+    if(estado==='Reservado'||estado==='Entregado'){const d=estado==='Reservado'?-(2+(i*3)%26):ev-120;L('Pago',d,'Pago de la señal (30 %).',imp*.3)}
+    if(estado==='Entregado'){L('Pago',ev-7,'Pago final (70 %).',imp*.7);L('Email',ev+10,'Galería entregada y álbum acordado.')}
+    if(estado==='Perdido')L('Email',-12-i%5,'Han elegido otro fotógrafo por precio.');
+    log.sort((a,b)=>a.fecha<b.fecha?1:-1);
+    clientes.push({id,nombre,email:slug+'@ejemplo.com',tel:'600 111 '+String(201+i),estado,origen,paquete,importe:imp,evento:hoy(ev),notas:'',log});
+    const T=(texto,d)=>tareas.push({id:tid++,cid:id,texto,venc:hoy(d),hecha:false});
+    if(estado==='Lead')T('Llamar para agendar primera reunión',(i%4)-1);
+    if(estado==='Presupuesto')T('Seguimiento del presupuesto enviado',(i%5)-2);
+    if(estado==='Reservado')T('Enviar contrato y programar sesión preboda',3+i%6);
+    if(estado==='Entregado')T('Pedir reseña y proponer sesión de aniversario',7+i%10);
+  });
+  return{clientes,tareas,nextC:21,nextT:tid};
+}
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.clientes)S=seed();if(!S.actividades){S.actividades=seedAct();S.nextA=S.actividades.length+1;save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- Cálculos ---------- */
+function kpis(){
+  const act=S.clientes.filter(c=>['Lead','Presupuesto','Reservado'].includes(c.estado)).length;
+  const lim=hoy(-30);let ing=0;
+  S.clientes.forEach(c=>c.log.forEach(l=>{if(l.tipo==='Pago'&&l.fecha>=lim)ing+=+l.importe}));
+  const perd=S.clientes.filter(c=>c.estado==='Perdido').length;
+  return{act,ing,perd};
+}
+const cli=id=>S.clientes.find(c=>c.id===id);
+const tag=e=>`<span class="tag" style="background:${COL[e]}">${e}</span>`;
+
+/* ---------- Vistas ---------- */
+let vista='panel',filtro='',estadoF='';
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===vista));
+  $('#main').innerHTML=VISTAS[vista]();
+  if(vista==='clientes'){$('#q').value=filtro;$('#ef').value=estadoF}
+}
+function panel(){
+  const k=kpis(),tot=S.clientes.length||1;
+  const pend=S.tareas.filter(t=>!t.hecha).sort((a,b)=>a.venc<b.venc?-1:1);
+  const hoyS=hoy(0);
+  return`<div class="kpis">
+    <div class="kpi"><b>${k.act}</b><span>Clientes activos (lead, presupuesto o reservado)</span></div>
+    <div class="kpi"><b>${eur(k.ing)}</b><span>Ingresos de los últimos 30 días</span></div>
+    <div class="kpi"><b>${k.perd}</b><span>Clientes que no vuelven (presupuestos perdidos)</span></div>${extraKpis()}</div>${grafico()}
+  <section class="panel"><h2>Embudo de clientes</h2>
+    <div class="pipe">${ESTADOS.map(e=>{const n=S.clientes.filter(c=>c.estado===e).length;return n?`<div style="background:${COL[e]};flex:${n}" title="${e}: ${n}">${n}</div>`:''}).join('')}</div>
+    <div class="legend">${ESTADOS.map(e=>`<span><i style="background:${COL[e]}"></i>${e}</span>`).join('')}</div></section>
+  <section class="panel"><h2>Qué hay que hacer</h2>
+    ${pend.length?pend.map(t=>{const c=cli(t.cid);return`<div class="task"><input type="checkbox" aria-label="Marcar como hecha" onchange="toggleT(${t.id})"><div class="w">${esc(t.texto)}<small><a href="#" onclick="abrir(${t.cid});return false" style="color:var(--rose-d)">${esc(c?c.nombre:'')}</a> · <span class="${t.venc<hoyS?'late':''}">${t.venc<hoyS?'Vencida el ':'Para el '}${fdate(t.venc)}</span></small></div></div>`}).join(''):'<p class="empty">No tienes tareas pendientes.</p>'}
+  </section>`;
+}
+function clientes(){
+  const q=filtro.toLowerCase();
+  const lista=filtrar();
+  return`<div class="bar">
+    <input type="search" id="q" placeholder="Buscar por nombre, email o teléfono" oninput="filtro=this.value;lista()" aria-label="Buscar clientes">
+    <select id="ef" onchange="estadoF=this.value;lista()" aria-label="Filtrar por estado"><option value="">Todos los estados</option>${ESTADOS.map(e=>`<option>${e}</option>`).join('')}</select>
+    <select onchange="orden=this.value;lista()" aria-label="Ordenar"><option value="nombre">Ordenar por nombre</option><option value="evento"${orden==='evento'?' selected':''}>Ordenar por fecha de boda</option><option value="importe"${orden==='importe'?' selected':''}>Ordenar por importe</option></select>
+    <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button><button class="btn" onclick="nuevo()">Añadir cliente</button></div>
+  <div class="panel scroll" id="lst">${tabla(lista)}</div>`;
+}
+function tabla(l){
+  if(!l.length)return'<p class="empty">Ningún cliente coincide con la búsqueda.</p>';
+  return`<table><thead><tr><th>Cliente</th><th>Estado</th><th class="hm">Origen</th><th class="hm">Fecha de boda</th><th>Pack</th></tr></thead><tbody>${l.map(c=>`<tr class="click" tabindex="0" onclick="abrir(${c.id})" onkeydown="if(event.key==='Enter')abrir(${c.id})"><td><b>${esc(c.nombre)}</b><br><small style="color:var(--mut)">${esc(c.email)}</small></td><td>${tag(c.estado)}</td><td class="hm">${esc(c.origen)}</td><td class="hm">${fdate(c.evento)}</td><td>${esc(c.paquete)} · ${eur(c.importe)}</td></tr>`).join('')}</tbody></table>`;
+}
+let orden='nombre';
+function filtrar(){const q=filtro.toLowerCase();return S.clientes.filter(c=>(!estadoF||c.estado===estadoF)&&(!q||(c.nombre+c.email+c.tel+c.origen).toLowerCase().includes(q))).sort((a,b)=>orden==='importe'?b.importe-a.importe:orden==='evento'?(a.evento<b.evento?-1:1):a.nombre.localeCompare(b.nombre))}
+function lista(){$('#lst').innerHTML=tabla(filtrar())}
+
+/* ---------- Ficha de cliente ---------- */
+function abrir(id){
+  const c=cli(id);if(!c)return;
+  const ts=S.tareas.filter(t=>t.cid===id).sort((a,b)=>a.hecha-b.hecha||(a.venc<b.venc?-1:1));
+  $('#dlg').innerHTML=`<div class="dh"><div><h2>${esc(c.nombre)}</h2>${tag(c.estado)}</div><button class="x" onclick="dlg.close()" aria-label="Cerrar">&times;</button></div>
+  <div class="db">
+   <div class="grid2"><div><span>Email</span><br>${esc(c.email)}</div><div><span>Teléfono</span><br>${esc(c.tel)}</div>
+    <div><span>Origen</span><br>${esc(c.origen)}</div><div><span>Fecha de boda</span><br>${fdate(c.evento)}</div>
+    <div><span>Pack</span><br>${esc(c.paquete)} · ${eur(c.importe)}</div>
+    <div><span>Estado</span><br><select onchange="setEstado(${id},this.value)">${ESTADOS.map(e=>`<option${e===c.estado?' selected':''}>${e}</option>`).join('')}</select></div></div>
+   <textarea style="width:100%" rows="2" aria-label="Notas" placeholder="Notas (estilo, lugar de la boda, preferencias…)" onchange="cli(${id}).notas=this.value;save()">${esc(c.notas)}</textarea>
+   <p><button class="btn ghost" onclick="borrar(${id})">Eliminar cliente</button></p><h3>Historial</h3>
+   <div class="log">${c.log.length?c.log.map(l=>`<div><small>${fdate(l.fecha)} · ${l.tipo}${l.importe?' · '+eur(l.importe):''}</small><br>${esc(l.texto)}</div>`).join(''):'<p class="empty">Aún no hay contactos registrados.</p>'}</div>
+   <form class="form" onsubmit="addLog(event,${id})"><div class="row"><select name="tipo" aria-label="Tipo"><option>Llamada</option><option>Email</option><option>WhatsApp</option><option>Reunión</option><option>Pago</option></select><input name="importe" type="number" min="0" step="1" placeholder="Importe € (solo pagos)"></div>
+    <input name="texto" required placeholder="¿Qué ha pasado con este cliente?"><button class="btn">Registrar contacto</button></form>
+   <h3 style="margin-top:20px">Tareas</h3>
+   ${ts.length?ts.map(t=>`<div class="task"><input type="checkbox" ${t.hecha?'checked':''} aria-label="Hecha" onchange="toggleT(${t.id},${id})"><div class="w" style="${t.hecha?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.texto)}<small class="${!t.hecha&&t.venc<hoy(0)?'late':''}">${fdate(t.venc)}</small></div></div>`).join(''):'<p class="empty">Sin tareas.</p>'}
+   <form class="form row" style="margin-top:10px" onsubmit="addTarea(event,${id})"><input name="texto" required placeholder="Nueva tarea" style="flex:3"><input name="venc" type="date" required value="${hoy(3)}"><button class="btn">Añadir</button></form>
+  </div>`;
+  if(!dlg.open)dlg.showModal();
+}
+function setEstado(id,e){cli(id).estado=e;save();abrir(id);render()}
+function addLog(ev,id){ev.preventDefault();const f=new FormData(ev.target),c=cli(id),imp=f.get('tipo')==='Pago'?+f.get('importe')||0:0;
+  c.log.unshift({tipo:f.get('tipo'),fecha:hoy(0),texto:f.get('texto'),importe:imp});save();abrir(id);render()}
+function addTarea(ev,id){ev.preventDefault();const f=new FormData(ev.target);
+  S.tareas.push({id:S.nextT++,cid:id,texto:f.get('texto'),venc:f.get('venc'),hecha:false});save();abrir(id);render()}
+function toggleT(tid,cid){const t=S.tareas.find(t=>t.id===tid);t.hecha=!t.hecha;save();render();if(cid)abrir(cid)}
+
+/* ---------- Nuevo cliente ---------- */
+function nuevo(){
+  $('#dlg').innerHTML=`<div class="dh"><h2>Nuevo cliente</h2><button class="x" onclick="dlg.close()" aria-label="Cerrar">&times;</button></div>
+  <form class="db form" onsubmit="crear(event)">
+   <label>Nombre de la pareja<input name="nombre" required></label>
+   <div class="row"><label>Email<input name="email" type="email"></label><label>Teléfono<input name="tel"></label></div>
+   <div class="row"><label>Origen<select name="origen"><option>Web</option><option>Instagram</option><option>Recomendación</option></select></label>
+    <label>Pack<select name="paquete">${Object.keys(PAQ).map(p=>`<option>${p}</option>`).join('')}</select></label>
+    <label>Fecha de boda<input name="evento" type="date" required></label></div>
+   <button class="btn">Guardar cliente</button></form>`;
+  dlg.showModal();
+}
+function crear(ev){ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));
+  const c={id:S.nextC++,nombre:f.nombre,email:f.email,tel:f.tel,estado:'Lead',origen:f.origen,paquete:f.paquete,importe:PAQ[f.paquete],evento:f.evento,notas:'',log:[{tipo:'Email',fecha:hoy(0),texto:'Cliente dado de alta.',importe:0}]};
+  S.clientes.unshift(c);S.tareas.push({id:S.nextT++,cid:c.id,texto:'Llamar para agendar primera reunión',venc:hoy(1),hecha:false});
+  save();dlg.close();vista='clientes';render()}
+
+/* ---------- Funciones avanzadas ---------- */
+const VISTAS={panel,clientes,pipeline,facturacion,recordatorios,actividades,informes};
+const mkey=f=>f.slice(0,7);
+function pagosPend(){return S.clientes.filter(c=>c.estado==='Reservado').map(c=>{
+  const pag=c.log.filter(l=>l.tipo==='Pago').reduce((s,l)=>s+ +l.importe,0),d=new Date(c.evento+'T12:00');d.setDate(d.getDate()-7);
+  return{c,importe:Math.max(0,c.importe-pag),venc:d.toISOString().slice(0,10)}}).filter(p=>p.importe>0)}
+function extraKpis(){
+  const n=e=>S.clientes.filter(c=>c.estado===e).length,cerr=n('Reservado')+n('Entregado'),dec=cerr+n('Perdido');
+  const W={Lead:.1,Presupuesto:.4};
+  const prev=pagosPend().reduce((s,p)=>s+p.importe,0)+S.clientes.reduce((s,c)=>s+(W[c.estado]||0)*c.importe,0);
+  return`<div class="kpi"><b>${dec?Math.round(cerr/dec*100):0} %</b><span>Tasa de cierre (reservas sobre presupuestos resueltos)</span></div>
+    <div class="kpi"><b>${eur(prev)}</b><span>Previsión de ingresos (pagos pendientes + 40 % presupuestos + 10 % leads)</span></div>`}
+function grafico(){
+  const ms=[],now=new Date();
+  for(let i=-6;i<=3;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);ms.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),n:d.toLocaleDateString('es-ES',{month:'short'}),c:0,p:0})}
+  S.clientes.forEach(c=>c.log.forEach(l=>{if(l.tipo==='Pago'){const m=ms.find(m=>m.k===mkey(l.fecha));if(m)m.c+=+l.importe}}));
+  pagosPend().forEach(p=>{const m=ms.find(m=>m.k===mkey(p.venc));if(m)m.p+=p.importe});
+  const max=Math.max(1,...ms.map(m=>m.c+m.p)),W=60;
+  return`<section class="panel"><h2>Ingresos por mes</h2><div class="scroll"><svg viewBox="0 0 ${ms.length*W} 190" style="min-width:560px;width:100%" role="img" aria-label="Ingresos cobrados y pendientes por mes">${ms.map((m,i)=>{const hc=m.c/max*140,hp=m.p/max*140,x=i*W+10;return`<rect x="${x}" y="${150-hc}" width="40" height="${hc}" fill="#b8566b"/><rect x="${x}" y="${150-hc-hp}" width="40" height="${hp}" fill="#e7b9c3"/><text x="${x+20}" y="170" font-size="12" text-anchor="middle" fill="#5d6b7a">${m.n}</text>${m.c+m.p?`<text x="${x+20}" y="${144-hc-hp}" font-size="10" text-anchor="middle" fill="#1f2a37">${(Math.round((m.c+m.p)/100)/10)}k</text>`:''}`}).join('')}</svg></div>
+  <div class="legend"><span><i style="background:#b8566b"></i>Cobrado</span><span><i style="background:#e7b9c3"></i>Pendiente de cobro</span></div></section>`}
+
+function pipeline(){
+  return`<p style="color:var(--mut);margin-top:0">Arrastra las tarjetas entre columnas para cambiar el estado (en móvil, cámbialo desde la ficha).</p><div class="kan">${ESTADOS.map(e=>{const l=S.clientes.filter(c=>c.estado===e);
+  return`<div class="col" ondragover="event.preventDefault()" ondrop="soltar(event,'${e}')"><h3 style="border-color:${COL[e]}">${e}<small>${l.length} clientes · ${eur(l.reduce((s,c)=>s+c.importe,0))}</small></h3>${l.map(c=>`<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text',${c.id})" onclick="abrir(${c.id})"><b>${esc(c.nombre)}</b><br><small>${esc(c.paquete)} · ${eur(c.importe)}<br>Boda: ${fdate(c.evento)}</small></div>`).join('')}</div>`}).join('')}</div>`}
+function soltar(ev,e){ev.preventDefault();const c=cli(+ev.dataTransfer.getData('text'));if(c&&c.estado!==e){c.estado=e;c.log.unshift({tipo:'Nota',fecha:hoy(0),texto:'Estado cambiado a '+e+'.',importe:0});save();render()}}
+
+function facturacion(){
+  const cb=[];S.clientes.forEach(c=>c.log.forEach(l=>{if(l.tipo==='Pago')cb.push({c,...l})}));
+  cb.sort((a,b)=>a.fecha<b.fecha?-1:1);cb.forEach((x,i)=>x.num='F-'+x.fecha.slice(0,4)+'-'+String(i+1).padStart(3,'0'));cb.reverse();
+  const pend=pagosPend().sort((a,b)=>a.venc<b.venc?-1:1),tc=cb.reduce((s,x)=>s+ +x.importe,0),tp=pend.reduce((s,p)=>s+p.importe,0);
+  return`<div class="kpis"><div class="kpi"><b>${eur(tc)}</b><span>Total cobrado</span></div><div class="kpi"><b>${eur(tp)}</b><span>Pendiente de cobro (reservas)</span></div><div class="kpi"><b>${eur(tc*21/121)}</b><span>IVA incluido en lo cobrado (21 %)</span></div></div>
+  <section class="panel scroll"><h2>Pagos pendientes</h2>${pend.length?`<table><thead><tr><th>Cliente</th><th>Importe</th><th>Vence</th></tr></thead><tbody>${pend.map(p=>`<tr class="click" onclick="abrir(${p.c.id})"><td>${esc(p.c.nombre)}</td><td>${eur(p.importe)}</td><td class="${p.venc<hoy(0)?'late':''}">${fdate(p.venc)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No hay pagos pendientes.</p>'}</section>
+  <section class="panel scroll"><h2>Facturas emitidas</h2><table><thead><tr><th>Nº</th><th>Fecha</th><th>Cliente</th><th>Base</th><th>IVA 21 %</th><th>Total</th></tr></thead><tbody>${cb.map(x=>`<tr class="click" onclick="abrir(${x.c.id})"><td>${x.num}</td><td>${fdate(x.fecha)}</td><td>${esc(x.c.nombre)}<br><small style="color:var(--mut)">${esc(x.texto)}</small></td><td>${eur(x.importe/1.21)}</td><td>${eur(x.importe-x.importe/1.21)}</td><td><b>${eur(x.importe)}</b></td></tr>`).join('')}</tbody></table></section>`}
+
+function recordatorios(){
+  const h=hoy(0),G={},add=(g,c,r,m)=>(G[g]=G[g]||[]).push({c,r,m});
+  S.clientes.forEach(c=>{
+    const dias=Math.round((new Date(c.evento+'T12:00')-new Date(h+'T12:00'))/864e5),ult=c.log.map(l=>l.fecha).sort().pop();
+    if(c.estado==='Reservado'&&dias>=0&&dias<=120)add('Confirmar detalles de la boda',c,`Faltan ${dias} días`,`Hola ${c.nombre}, soy de Lumen Bodas. Faltan ${dias} días para vuestra boda. ¿Cerramos horarios y localizaciones?`);
+    if(c.estado==='Presupuesto'&&ult<hoy(-7))add('Seguimiento de presupuestos',c,`Sin contacto desde el ${fdate(ult)}`,`Hola ${c.nombre}, ¿habéis podido revisar el presupuesto del pack ${c.paquete}? Estaré encantado de resolver cualquier duda.`);
+    if(c.estado==='Entregado')add('Reseña y aniversario',c,`Boda el ${fdate(c.evento)}`,`Hola ${c.nombre}, esperamos que disfrutéis de las fotos. Si os gustó el resultado, una reseña nos ayudaría muchísimo. Para vuestro aniversario tenemos una sesión especial.`);
+  });
+  pagosPend().forEach(p=>{if(p.venc<=hoy(90))add('Pagos finales próximos',p.c,`${eur(p.importe)} · vence el ${fdate(p.venc)}`,`Hola ${p.c.nombre}, os recuerdo que el pago final de ${eur(p.importe)} vence el ${fdate(p.venc)}. ¡Gracias!`)});
+  const gs=Object.keys(G);
+  return`<p style="color:var(--mut);margin-top:0">Cada botón abre WhatsApp con el mensaje ya redactado.</p>`+(gs.length?gs.map(g=>`<section class="panel"><h2>${g} <small style="font:13px system-ui;color:var(--mut)">(${G[g].length})</small></h2>${G[g].map(x=>`<div class="rem"><div><a href="#" onclick="abrir(${x.c.id});return false" style="color:var(--rose-d)"><b>${esc(x.c.nombre)}</b></a><small>${esc(x.r)}</small></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/34${x.c.tel.replace(/\D/g,'')}?text=${encodeURIComponent(x.m)}">WhatsApp</a></div>`).join('')}</section>`).join(''):'<p class="empty">No hay recordatorios pendientes.</p>')}
+
+function borrar(id){if(confirm('¿Eliminar este cliente y sus tareas?')){S.clientes=S.clientes.filter(c=>c.id!==id);S.tareas=S.tareas.filter(t=>t.cid!==id);S.actividades=S.actividades.filter(a=>a.cid!==id);save();dlg.close();render()}}
+function exportCSV(){
+  const r=[['Nombre','Email','Teléfono','Estado','Origen','Pack','Importe','Fecha boda']].concat(S.clientes.map(c=>[c.nombre,c.email,c.tel,c.estado,c.origen,c.paquete,c.importe,c.evento]));
+  const t=r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='clientes-lumen.csv';a.click()}
+
+/* ---------- Actividades ---------- */
+const TA={Llamada:'#6b7f95',Reunión:'#b7791f','Sesión preboda':'#b8566b',Boda:'#2f7d57',Entrega:'#5b6fb0',Otra:'#8a8f96'};
+let mes=0,tipoA='';
+function seedAct(){const A=[];let n=1;
+  const add=(c,tipo,texto,d,hora)=>A.push({id:n++,cid:c.id,tipo,texto,fecha:hoy(d),hora,hecha:(tipo==='Boda'||tipo==='Entrega')&&d<0});
+  S.clientes.forEach((c,i)=>{const ev=Math.round((new Date(c.evento+'T12:00')-new Date(hoy(0)+'T12:00'))/864e5);
+    if(c.estado==='Lead')add(c,'Llamada','Primera llamada para conocer la boda',(i%4)-1,'10:30');
+    if(c.estado==='Presupuesto')add(c,'Reunión','Videollamada para resolver dudas del presupuesto',(i%6)-2,'17:00');
+    if(c.estado==='Reservado'){add(c,'Sesión preboda','Sesión de pareja en El Retiro',Math.max(2,ev-30),'11:00');add(c,'Boda','Cobertura completa del día de la boda',ev,'12:00')}
+    if(c.estado==='Entregado'){add(c,'Boda','Cobertura de la boda',ev,'12:00');add(c,'Entrega','Entrega de la galería online',ev+10,'18:00')}
+  });return A}
+function actividades(){
+  const n=new Date(),base=new Date(n.getFullYear(),n.getMonth()+mes,1),y=base.getFullYear(),m=base.getMonth(),nd=new Date(y,m+1,0).getDate(),off=(base.getDay()+6)%7,k=y+'-'+String(m+1).padStart(2,'0');
+  const del=S.actividades.filter(a=>a.fecha.startsWith(k)&&(!tipoA||a.tipo===tipoA)).sort((a,b)=>a.fecha+a.hora<b.fecha+b.hora?-1:1);
+  let cells='';for(let i=0;i<off;i++)cells+='<div class="day off"></div>';
+  for(let d=1;d<=nd;d++){const f=k+'-'+String(d).padStart(2,'0');cells+=`<div class="day${f===hoy(0)?' today':''}"><b>${d}</b>${del.filter(a=>a.fecha===f).map(a=>`<span class="ev" style="background:${TA[a.tipo]||TA.Otra}" title="${esc(a.tipo+' · '+((cli(a.cid)||{}).nombre||''))}">${esc(a.tipo)}</span>`).join('')}</div>`}
+  const T=Object.keys(TA).map(t=>`<option>${t}</option>`).join('');
+  return`<div class="bar"><button class="btn ghost" onclick="mes--;render()">‹ Mes anterior</button><button class="btn ghost" onclick="mes=0;render()">Hoy</button><button class="btn ghost" onclick="mes++;render()">Mes siguiente ›</button>
+   <select onchange="tipoA=this.value;render()" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option>${Object.keys(TA).map(t=>`<option${t===tipoA?' selected':''}>${t}</option>`).join('')}</select></div>
+  <h2 style="text-transform:capitalize;margin-bottom:10px">${base.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</h2>
+  <div class="scroll"><div class="cal">${['L','M','X','J','V','S','D'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div></div>
+  <section class="panel" style="margin-top:18px"><h2>Nueva actividad</h2><form class="form" onsubmit="addAct(event)"><div class="row"><select name="cid" aria-label="Cliente">${S.clientes.map(c=>`<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select><select name="tipo" aria-label="Tipo">${T}</select><input name="fecha" type="date" required value="${hoy(1)}"><input name="hora" type="time" value="10:00"></div><input name="texto" required placeholder="Descripción de la actividad"><button class="btn">Añadir actividad</button></form></section>
+  <section class="panel"><h2>Actividades del mes (${del.length})</h2>${del.length?del.map(a=>`<div class="task"><input type="checkbox" ${a.hecha?'checked':''} onchange="toggleA(${a.id})" aria-label="Completada"><div class="w" style="${a.hecha?'text-decoration:line-through;color:var(--mut)':''}"><b>${esc(a.tipo)}</b> · ${esc(a.texto)}<small class="${!a.hecha&&a.fecha<hoy(0)?'late':''}">${fdate(a.fecha)} · ${a.hora} · <a href="#" onclick="abrir(${a.cid});return false" style="color:var(--rose-d)">${esc((cli(a.cid)||{}).nombre||'')}</a></small></div><button class="x" onclick="delA(${a.id})" aria-label="Eliminar actividad">&times;</button></div>`).join(''):'<p class="empty">No hay actividades este mes.</p>'}</section>`}
+function addAct(ev){ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target)),d=new Date(f.fecha+'T12:00'),n=new Date();
+  S.actividades.push({id:S.nextA++,cid:+f.cid,tipo:f.tipo,texto:f.texto,fecha:f.fecha,hora:f.hora,hecha:false});
+  mes=(d.getFullYear()-n.getFullYear())*12+d.getMonth()-n.getMonth();save();render()}
+function toggleA(id){const a=S.actividades.find(a=>a.id===id);a.hecha=!a.hecha;
+  if(a.hecha){const c=cli(a.cid);if(c)c.log.unshift({tipo:['Llamada','Reunión'].includes(a.tipo)?a.tipo:'Nota',fecha:hoy(0),texto:a.texto+' (actividad completada)',importe:0})}
+  save();render()}
+function delA(id){S.actividades=S.actividades.filter(a=>a.id!==id);save();render()}
+
+/* ---------- Informes ---------- */
+function datosInforme(){
+  const C=S.clientes,cer=c=>c.estado==='Reservado'||c.estado==='Entregado',h=hoy(0),A=S.actividades;
+  const origen=['Web','Instagram','Recomendación'].map(o=>{const l=C.filter(c=>c.origen===o),k=l.filter(cer);return{n:o,t:l.length,k:k.length,p:l.filter(c=>c.estado==='Perdido').length,ing:k.reduce((s,c)=>s+c.importe,0)}});
+  const pack=Object.keys(PAQ).map(p=>{const k=C.filter(c=>c.paquete===p&&cer(c));return{n:p,k:k.length,ing:k.reduce((s,c)=>s+c.importe,0)}});
+  const emb=[['Contactos recibidos',C.length],['Con presupuesto enviado',C.filter(c=>c.estado!=='Lead').length],['Reservas cerradas',C.filter(cer).length],['Bodas entregadas',C.filter(c=>c.estado==='Entregado').length]];
+  const act=Object.keys(TA).map(t=>{const l=A.filter(a=>a.tipo===t);return{n:t,h:l.filter(a=>a.hecha).length,p:l.filter(a=>!a.hecha&&a.fecha>=h).length,v:l.filter(a=>!a.hecha&&a.fecha<h).length}}).filter(x=>x.h+x.p+x.v);
+  const cc=C.filter(cer);
+  return{origen,pack,emb,act,tm:cc.length?cc.reduce((s,c)=>s+c.importe,0)/cc.length:0,venc:act.reduce((s,x)=>s+x.v,0)}
+}
+function informes(){
+  const D=datosInforme(),barra=(v,max,col)=>`<div style="background:var(--sage);border-radius:4px;min-width:90px"><div style="width:${max?v/max*100:0}%;background:${col};height:12px;border-radius:4px"></div></div>`;
+  const mej=[...D.origen].filter(o=>o.t).sort((a,b)=>b.k/b.t-a.k/a.t)[0],mp=[...D.pack].sort((a,b)=>b.ing-a.ing)[0],pc=o=>o.t?Math.round(o.k/o.t*100):0;
+  const maxI=Math.max(1,...D.pack.map(p=>p.ing)),th=(...h)=>`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`;
+  return`<div class="bar noprint"><button class="btn" onclick="window.print()">Imprimir o guardar en PDF</button><button class="btn ghost" onclick="exportInforme()">Exportar informe CSV</button></div>
+  <section class="panel"><h2>Resumen del negocio</h2><p style="margin:0;max-width:75ch">El ticket medio de las reservas es de <b>${eur(D.tm)}</b>. ${mej?`El origen con mejor tasa de cierre es <b>${mej.n}</b> (${pc(mej)} %). `:''}El pack que más factura es <b>${mp.n}</b> (${eur(mp.ing)}). Hay <b>${D.venc}</b> actividades vencidas sin completar.</p></section>
+  <section class="panel"><h2>Embudo de conversión</h2><table><tbody>${D.emb.map(([n,v])=>`<tr><td style="width:36%">${n}</td><td>${barra(v,D.emb[0][1],'#b8566b')}</td><td style="width:90px;text-align:right">${v} (${D.emb[0][1]?Math.round(v/D.emb[0][1]*100):0} %)</td></tr>`).join('')}</tbody></table></section>
+  <section class="panel scroll"><h2>Rendimiento por origen de cliente</h2><table>${th('Origen','Clientes','Reservas','Perdidos','Tasa de cierre','Ingresos')}<tbody>${D.origen.map(o=>`<tr><td>${o.n}</td><td>${o.t}</td><td>${o.k}</td><td>${o.p}</td><td>${barra(pc(o),100,'#2f7d57')}${pc(o)} %</td><td>${eur(o.ing)}</td></tr>`).join('')}</tbody></table></section>
+  <section class="panel scroll"><h2>Ingresos por pack</h2><table>${th('Pack','Reservas','Ingresos','')}<tbody>${D.pack.map(p=>`<tr><td>${p.n}</td><td>${p.k}</td><td>${eur(p.ing)}</td><td style="width:40%">${barra(p.ing,maxI,'#b7791f')}</td></tr>`).join('')}</tbody></table></section>
+  <section class="panel scroll"><h2>Actividad comercial</h2><table>${th('Tipo','Hechas','Próximas','Vencidas')}<tbody>${D.act.map(a=>`<tr><td>${a.n}</td><td>${a.h}</td><td>${a.p}</td><td class="${a.v?'late':''}">${a.v}</td></tr>`).join('')}</tbody></table></section>`}
+function exportInforme(){
+  const D=datosInforme(),r=[['Origen','Clientes','Reservas','Perdidos','Ingresos']].concat(D.origen.map(o=>[o.n,o.t,o.k,o.p,o.ing]),[[]],[['Pack','Reservas','Ingresos']],D.pack.map(p=>[p.n,p.k,p.ing]),[[]],[['Actividad','Hechas','Próximas','Vencidas']],D.act.map(a=>[a.n,a.h,a.p,a.v]));
+  const t=r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='informe-lumen.csv';a.click()}
+
+/* ---------- Arranque ---------- */
+const dlg=$('#dlg');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{vista=b.dataset.v;render()});
+$('#reset').onclick=e=>{e.preventDefault();if(confirm('¿Restablecer los 20 clientes de ejemplo? Se perderán los cambios.')){try{localStorage.removeItem(KEY)}catch(_){}load();render()}};
+load();render();
+</script>
+</body>
+</html>
